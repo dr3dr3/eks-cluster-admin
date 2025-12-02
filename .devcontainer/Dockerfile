@@ -7,12 +7,15 @@ LABEL maintainer="André Dreyer"
 RUN apk update && apk add fish
 
 # Install basic utilities
-RUN apk add --no-cache gum yq curl wget git gcompat openssl
+RUN apk add --no-cache gum jq yq curl wget git gcompat openssl
 
 # Install 1Password CLI
 RUN echo https://downloads.1password.com/linux/alpinelinux/stable/ >> /etc/apk/repositories && \
     wget https://downloads.1password.com/linux/keys/alpinelinux/support@1password.com-61ddfc31.rsa.pub -P /etc/apk/keys && \
     apk update && apk add 1password-cli
+
+# Install AWS CLI v2
+RUN apk add --no-cache aws-cli
 
 # Install Kubectl
 # Useful aliases for kubectl: https://github.com/ahmetb/kubectl-aliases/blob/master/.kubectl_aliases
@@ -41,14 +44,22 @@ RUN kubectl krew install ctx && \
     kubectl krew install neat && \
     kubectl krew install score
 
-# Install Docker-CLI
-RUN apk add --no-cache docker-cli
-
 # Install Helm
 RUN apk add --no-cache helm
 
+# Install eksctl (optional, for EKS management)
+RUN curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp && \
+    mv /tmp/eksctl /usr/local/bin
+
+# Install k9s (terminal UI for Kubernetes)
+RUN wget https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_amd64.tar.gz && \
+    tar -xzf k9s_Linux_amd64.tar.gz -C /usr/local/bin && \
+    rm k9s_Linux_amd64.tar.gz
+
 # Install git and configure user
-RUN apk add git github-cli && git config --global user.name "André Dreyer" && git config --global user.email "github@andredreyer.com"
+RUN apk add git github-cli && \
+    git config --global user.name "André Dreyer" && \
+    git config --global user.email "github@andredreyer.com"
 
 # Install Nushell
 RUN apk add --no-cache nushell
