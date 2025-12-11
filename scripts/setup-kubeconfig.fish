@@ -10,7 +10,7 @@
 #   ./scripts/setup-kubeconfig.fish           # Set up all clusters
 #   ./scripts/setup-kubeconfig.fish --list    # List available clusters without configuring
 
-set -l VAULT (set -q OP_VAULT; and echo $OP_VAULT; or echo "Infrastructure")
+set -l VAULT (set -q OP_VAULT; and echo $OP_VAULT; or echo "terraform")
 set -l LIST_ONLY false
 
 # Parse arguments
@@ -22,7 +22,7 @@ if set -q _flag_help
     echo ""
     echo "Options:"
     echo "  --list, -l       List available EKS clusters without configuring"
-    echo "  --vault, -v      Specify 1Password vault (default: Infrastructure)"
+    echo "  --vault, -v      Specify 1Password vault (default: terraform)"
     echo "  --help, -h       Show this help message"
     exit 0
 end
