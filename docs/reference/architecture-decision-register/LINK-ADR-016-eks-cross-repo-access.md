@@ -724,6 +724,9 @@ Considered setting up a bastion host with kubectl pre-configured. Rejected becau
 ---
 
 **Date**: 2025-12-01
+
 **Author**: Platform Engineering Team
+
 **Status**: Approved
+
 **Version**: 1.0
